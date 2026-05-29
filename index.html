@@ -28,6 +28,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            /* Menghilangkan efek highlight biru saat elemen diklik di HP Android/iOS */
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -43,15 +44,16 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 16px;
+            padding: 12px; /* Diperkecil agar ramah layar HP */
         }
 
+        /* CARD UTAMA: Lebar penuh di HP, maksimal 450px di PC */
         .app-card {
             background: rgba(255, 255, 255, 0.97); 
             width: 100%;
             max-width: 450px;
-            border-radius: 28px;
-            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); 
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.25); 
             overflow: hidden;
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.7);
@@ -59,59 +61,59 @@
         }
 
         .header {
-            padding: 32px 24px 20px 24px;
+            padding: 28px 20px 16px 20px;
             text-align: center;
             color: var(--dark);
         }
 
         .header i.school-icon {
-            font-size: 46px;
-            margin-bottom: 12px;
+            font-size: 42px;
+            margin-bottom: 10px;
             color: var(--primary);
             filter: drop-shadow(0 4px 6px rgba(37, 99, 233, 0.2));
         }
 
         .header h1 {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 800;
             letter-spacing: -0.5px;
             color: var(--dark);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .header .school-name {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--text-muted);
             margin-bottom: 4px;
         }
 
         .header .year-info {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
             color: var(--primary);
             background: rgba(37, 99, 233, 0.08);
             display: inline-block;
-            padding: 6px 16px;
+            padding: 4px 12px;
             border-radius: 100px;
             margin-top: 4px;
         }
 
         .content {
-            padding: 0 24px 32px 24px;
+            padding: 0 20px 28px 20px;
         }
 
         .tab-container {
             display: flex;
             background: #f1f5f9;
-            padding: 5px;
-            border-radius: 16px;
-            margin-bottom: 20px;
+            padding: 4px;
+            border-radius: 14px;
+            margin-bottom: 16px;
         }
 
         .tab-btn {
             flex: 1;
-            padding: 12px 8px;
+            padding: 11px 8px;
             border: none;
             background: transparent;
             font-family: inherit;
@@ -119,7 +121,7 @@
             font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
-            border-radius: 12px;
+            border-radius: 10px;
             transition: all 0.2s ease;
             display: flex;
             justify-content: center;
@@ -130,7 +132,7 @@
         .tab-btn.active {
             background: white;
             color: var(--primary);
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
         }
 
         .input-wrapper {
@@ -148,18 +150,18 @@
         }
 
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(12px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .search-box input {
             width: 100%;
-            padding: 16px 16px 16px 48px;
+            padding: 14px 14px 14px 44px;
             font-family: inherit;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 600;
             border: 2px solid #e2e8f0; 
-            border-radius: 16px;
+            border-radius: 14px;
             transition: all 0.2s ease;
             outline: none;
             color: var(--dark);
@@ -168,18 +170,18 @@
 
         .search-box i {
             position: absolute;
-            left: 18px;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted);
-            font-size: 16px;
+            font-size: 15px;
             transition: all 0.2s ease;
         }
 
         .search-box input:focus {
             border-color: var(--primary);
             background: white;
-            box-shadow: 0 0 0 4px rgba(37, 99, 233, 0.12);
+            box-shadow: 0 0 0 4px rgba(37, 99, 233, 0.1);
         }
 
         .search-box input:focus + i {
@@ -188,11 +190,11 @@
 
         .btn-check {
             width: 100%;
-            padding: 16px;
+            padding: 14px;
             background: var(--primary);
             color: white;
             border: none;
-            border-radius: 16px;
+            border-radius: 14px;
             font-family: inherit;
             font-size: 15px;
             font-weight: 700;
@@ -202,16 +204,14 @@
             justify-content: center;
             align-items: center;
             gap: 10px;
-            margin-top: 20px;
-            box-shadow: 0 4px 12px rgba(37, 99, 233, 0.2);
+            margin-top: 16px;
+            box-shadow: 0 4px 12px rgba(37, 99, 233, 0.15);
         }
 
-        .btn-check:hover {
-            background: var(--primary-hover);
-        }
-
+        /* Responsif Jari Saat Menyentuh Tombol di HP */
         .btn-check:active {
-            transform: scale(0.98);
+            transform: scale(0.97);
+            background: var(--primary-hover);
         }
 
         .loader {
@@ -219,8 +219,8 @@
             border: 2px solid rgba(255,255,255,0.3);
             border-top: 2px solid white;
             border-radius: 50%;
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             animation: spin 0.6s linear infinite;
         }
 
@@ -228,62 +228,62 @@
 
         .result-container {
             display: none;
-            margin-top: 24px;
+            margin-top: 20px;
             animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .status-card {
-            border-radius: 24px;
-            padding: 32px 24px;
+            border-radius: 20px;
+            padding: 24px 16px;
             text-align: center;
             position: relative;
             overflow: hidden;
         }
 
-        /* --- DESAIN PREMIUM STATUS LULUS --- */
+        /* --- TAMPILAN RESMI STATUS LULUS --- */
         .status-lulus { 
             background: linear-gradient(145deg, #f0fdf4 0%, #e8f5e9 100%); 
             border: 2px solid #a7f3d0; 
-            box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.25);
+            box-shadow: 0 15px 30px -10px rgba(16, 185, 129, 0.2);
         }
 
         .status-lulus .student-info {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(8px);
             border: 1px solid rgba(16, 185, 129, 0.15);
         }
 
-        .status-gagal { background: #fef2f2; border: 1px solid #fecaca; box-shadow: 0 20px 40px -15px rgba(239, 68, 68, 0.15); }
-        .gagal-icon { background: var(--danger); color: white; box-shadow: 0 8px 16px rgba(239, 68, 68, 0.2); }
+        .status-gagal { background: #fef2f2; border: 1px solid #fecaca; box-shadow: 0 15px 30px -10px rgba(239, 68, 68, 0.1); }
+        .gagal-icon { background: var(--danger); color: white; box-shadow: 0 6px 12px rgba(239, 68, 68, 0.15); }
 
         .badge-icon {
-            width: 76px;
-            height: 76px;
+            width: 70px;
+            height: 70px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 34px;
-            margin: 0 auto 16px;
+            font-size: 30px;
+            margin: 0 auto 12px;
         }
 
-        /* --- STRUKTUR & ANIMASI STEMPEL KELAP-KELIP MURNI CSS --- */
+        /* --- STEMPEL KELAP-KELIP KHUSUS TELEPON --- */
         .stamp-container {
             position: relative;
-            width: 150px;
-            height: 150px;
-            margin: 0 auto 20px;
-            display: none; /* Hanya muncul via JS jika LULUS */
+            width: 135px; /* Sedikit dikecilkan agar pas di layar HP */
+            height: 135px;
+            margin: 0 auto 16px;
+            display: none; 
             justify-content: center;
             align-items: center;
             animation: stampIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
-        /* Efek Kelap Kelip Bersinar & Glow Berdenyut */
+        /* Efek Kelap-Kelip (Glow & Shimmering) */
         @keyframes stampGlow {
-            0% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.6)) cubic-bezier(0.4, 0, 0.2, 1); opacity: 0.95; }
-            50% { transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(5, 150, 105, 0.9)) brightness(1.2); opacity: 1; }
-            100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.6)) cubic-bezier(0.4, 0, 0.2, 1); opacity: 0.95; }
+            0% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.5)); opacity: 0.95; }
+            50% { transform: scale(1.04); filter: drop-shadow(0 0 18px rgba(5, 150, 105, 0.85)) brightness(1.15); opacity: 1; }
+            100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.5)); opacity: 0.95; }
         }
 
         @keyframes stampIn {
@@ -292,8 +292,8 @@
         }
 
         .lulus-stamp {
-            width: 140px;
-            height: 140px;
+            width: 125px;
+            height: 125px;
             border: 4px double #059669;
             border-radius: 50%;
             color: #059669;
@@ -303,17 +303,16 @@
             justify-content: center;
             align-items: center;
             font-weight: 900;
-            background: rgba(240, 253, 244, 0.6);
+            background: rgba(240, 253, 244, 0.7);
             animation: stampGlow 1.5s infinite ease-in-out;
-            box-shadow: inset 0 0 0 3px rgba(5, 150, 105, 0.15);
+            box-shadow: inset 0 0 0 3px rgba(5, 150, 105, 0.1);
         }
 
-        /* Teks Melingkar Stempel */
         .lulus-stamp svg {
             position: absolute;
             width: 100%;
             height: 100%;
-            animation: spinText 20s linear infinite;
+            animation: spinText 24s linear infinite; /* Putaran teks diperlembut */
         }
 
         .lulus-stamp svg text {
@@ -321,7 +320,7 @@
             font-size: 10px;
             font-weight: 800;
             fill: #059669;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
         }
 
         @keyframes spinText {
@@ -335,18 +334,18 @@
         }
 
         .stamp-center i {
-            font-size: 18px;
-            margin-bottom: -2px;
+            font-size: 15px;
+            margin-bottom: -1px;
             display: block;
             color: #059669;
         }
 
         .stamp-main-text {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 900;
             letter-spacing: 1px;
             line-height: 1;
-            margin: 2px 0;
+            margin: 1px 0;
             transform: scaleX(1.1);
         }
 
@@ -355,13 +354,13 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             border-top: 1px solid #059669;
-            padding-top: 2px;
+            padding-top: 1px;
             font-weight: 700;
         }
         /* --------------------------------------------------------- */
 
         .status-text {
-            font-size: 24px;
+            font-size: 21px;
             font-weight: 800;
             margin-bottom: 6px;
             letter-spacing: -0.5px;
@@ -369,20 +368,20 @@
 
         .status-sub {
             color: var(--text-muted);
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 500;
-            margin-bottom: 24px;
-            padding: 0 10px;
-            line-height: 1.5;
+            margin-bottom: 20px;
+            padding: 0 8px;
+            line-height: 1.45;
         }
 
         .student-info {
             text-align: left;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             background: white;
-            padding: 18px;
-            border-radius: 18px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02);
+            padding: 14px 16px;
+            border-radius: 14px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.01);
             border: 1px solid #f1f5f9;
         }
 
@@ -390,17 +389,17 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 0;
+            padding: 10px 0;
             border-bottom: 1px dashed #cbd5e1;
         }
 
         .info-row:last-child { border: none; }
-        .label { color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-        .value { font-weight: 700; color: var(--dark); font-size: 14px; text-align: right; margin-left: 10px; }
+        .label { color: var(--text-muted); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .value { font-weight: 700; color: var(--dark); font-size: 13.5px; text-align: right; margin-left: 10px; }
         
         .high-value {
             color: var(--success-dark);
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 800;
         }
 
@@ -408,33 +407,28 @@
             background: linear-gradient(135deg, #8b5cf6, #ec4899);
             color: white;
             width: 100%;
-            padding: 16px;
-            border-radius: 16px;
+            padding: 14px;
+            border-radius: 14px;
             border: none;
             cursor: pointer;
             font-family: inherit;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 8px;
             text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.3);
-        }
-
-        .btn-twibbon:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4);
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(236, 72, 153, 0.25);
         }
 
         .btn-twibbon:active {
-            transform: translateY(0) scale(0.98);
+            transform: scale(0.97);
         }
 
         .footer {
-            margin-top: 24px;
+            margin-top: 20px;
             text-align: center;
             color: #0f172a; 
             font-size: 11px;
@@ -443,13 +437,19 @@
             text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
         }
 
+        /* OPTIMALISASI KHUSUS HP LAYAR KECIL (Contoh: iPhone SE / HP jadul) */
         @media (max-width: 360px) {
-            body { padding: 10px; }
-            .header { padding: 24px 16px 16px 16px; }
-            .content { padding: 0 16px 24px 16px; }
-            .header h1 { font-size: 18px; }
+            body { padding: 8px; }
+            .header { padding: 20px 12px 12px 12px; }
+            .content { padding: 0 12px 20px 12px; }
+            .header h1 { font-size: 17px; }
+            .status-text { font-size: 19px; }
+            .lulus-stamp { width: 115px; height: 115px; }
+            .stamp-container { width: 120px; height: 120px; }
+            .stamp-main-text { font-size: 20px; }
         }
 
+        /* CSS Print Setup */
         @media print {
             body { background: white; padding: 0; }
             .app-card { box-shadow: none; max-width: 100%; border: none; background: white; }
@@ -644,7 +644,6 @@
             if (data.status.toUpperCase() === "LULUS") {
                 statusCard.className = "status-card status-lulus";
                 
-                // Atur visibilitas ikon (Sembunyikan ikon piala biasa, munculkan Stempel Kelap-Kelip)
                 statusIcon.style.display = "none";
                 stampContainer.style.display = "flex";
 
@@ -654,31 +653,31 @@
                 valNilai.className = "value high-value"; 
                 document.querySelector('.btn-twibbon').style.display = "flex";
 
-                // --- ANIMASI BERGERAK BINTANG DAN BALON ---
-                const durasi = 3.5 * 1000; 
+                // --- CONFETTI WARNA WARNI ---
+                const durasi = 3 * 1000; 
                 const akhir = Date.now() + durasi;
 
                 (function frame() {
                     confetti({
                         particleCount: 3,
                         angle: 60,
-                        spread: 60,
+                        spread: 55,
                         origin: { x: 0, y: 0.85 },
                         shapes: ['circle'],
-                        scalar: 1.3
+                        scalar: 1.2
                     });
                     confetti({
                         particleCount: 3,
                         angle: 120,
-                        spread: 60,
+                        spread: 55,
                         origin: { x: 1, y: 0.85 },
                         shapes: ['circle'],
-                        scalar: 1.3
+                        scalar: 1.2
                     });
                     
                     confetti({
-                        particleCount: 2,
-                        spread: 90,
+                        particleCount: 1.5,
+                        spread: 80,
                         origin: { x: Math.random(), y: Math.random() - 0.2 },
                         shapes: ['star'],
                         colors: ['#FFD700', '#FFA500', '#FFBB00']
@@ -688,12 +687,10 @@
                         requestAnimationFrame(frame);
                     }
                 }());
-                // ------------------------------------------
 
             } else {
                 statusCard.className = "status-card status-gagal";
                 
-                // Atur visibilitas ikon (Munculkan ikon bahaya default, sembunyikan stempel)
                 statusIcon.style.display = "flex";
                 stampContainer.style.display = "none";
 
@@ -706,6 +703,7 @@
                 document.querySelector('.btn-twibbon').style.display = "none";
             }
             
+            /* Auto-scroll halus saat hasil keluar di HP */
             setTimeout(() => {
                 resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }, 100);
