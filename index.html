@@ -2,12 +2,14 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Kelulusan - SDN 05 Luhak Nan Duo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="siswa.js"></script>
     
     <style>
         :root {
@@ -24,6 +26,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -38,93 +41,94 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 24px;
+            padding: 16px;
         }
 
         .app-card {
-            background: rgba(255, 255, 255, 0.96); 
+            background: rgba(255, 255, 255, 0.97); 
             width: 100%;
-            max-width: 480px;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.3); 
+            max-width: 450px;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); 
             overflow: hidden;
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
             transition: all 0.3s ease;
         }
 
         .header {
-            padding: 40px 40px 20px 40px;
+            padding: 32px 24px 20px 24px;
             text-align: center;
             color: var(--dark);
         }
 
         .header i.school-icon {
-            font-size: 42px;
-            margin-bottom: 16px;
+            font-size: 46px;
+            margin-bottom: 12px;
             color: var(--primary);
+            filter: drop-shadow(0 4px 6px rgba(37, 99, 233, 0.2));
         }
 
         .header h1 {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 800;
             letter-spacing: -0.5px;
             color: var(--dark);
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .header .school-name {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--text-muted);
-            margin-bottom: 2px;
+            margin-bottom: 4px;
         }
 
         .header .year-info {
-            font-size: 13px;
-            font-weight: 500;
+            font-size: 12px;
+            font-weight: 600;
             color: var(--primary);
-            background: rgba(37, 99, 233, 0.1);
+            background: rgba(37, 99, 233, 0.08);
             display: inline-block;
-            padding: 4px 12px;
+            padding: 6px 16px;
             border-radius: 100px;
-            margin-top: 6px;
+            margin-top: 4px;
         }
 
         .content {
-            padding: 0 40px 40px 40px;
+            padding: 0 24px 32px 24px;
         }
 
         .tab-container {
             display: flex;
             background: #f1f5f9;
-            padding: 6px;
-            border-radius: 14px;
-            margin-bottom: 24px;
+            padding: 5px;
+            border-radius: 16px;
+            margin-bottom: 20px;
         }
 
         .tab-btn {
             flex: 1;
-            padding: 12px;
+            padding: 12px 8px;
             border: none;
             background: transparent;
             font-family: inherit;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13px;
+            font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
-            border-radius: 10px;
+            border-radius: 12px;
             transition: all 0.2s ease;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .tab-btn.active {
             background: white;
             color: var(--primary);
-            box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
         }
 
         .input-wrapper {
@@ -134,7 +138,7 @@
         .search-box {
             display: none;
             position: relative;
-            animation: slideUp 0.3s ease forwards;
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .search-box.active {
@@ -142,7 +146,7 @@
         }
 
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(8px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -151,9 +155,9 @@
             padding: 16px 16px 16px 48px;
             font-family: inherit;
             font-size: 15px;
-            font-weight: 500;
+            font-weight: 600;
             border: 2px solid #e2e8f0; 
-            border-radius: 14px;
+            border-radius: 16px;
             transition: all 0.2s ease;
             outline: none;
             color: var(--dark);
@@ -173,7 +177,7 @@
         .search-box input:focus {
             border-color: var(--primary);
             background: white;
-            box-shadow: 0 0 0 4px rgba(37, 99, 233, 0.1);
+            box-shadow: 0 0 0 4px rgba(37, 99, 233, 0.12);
         }
 
         .search-box input:focus + i {
@@ -186,7 +190,7 @@
             background: var(--primary);
             color: white;
             border: none;
-            border-radius: 14px;
+            border-radius: 16px;
             font-family: inherit;
             font-size: 15px;
             font-weight: 700;
@@ -196,12 +200,12 @@
             justify-content: center;
             align-items: center;
             gap: 10px;
-            margin-top: 24px;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(37, 99, 233, 0.2);
         }
 
         .btn-check:hover {
             background: var(--primary-hover);
-            box-shadow: 0 10px 20px -5px rgba(37, 99, 233, 0.4);
         }
 
         .btn-check:active {
@@ -222,13 +226,13 @@
 
         .result-container {
             display: none;
-            margin-top: 32px;
+            margin-top: 24px;
             animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .status-card {
             border-radius: 20px;
-            padding: 32px 24px;
+            padding: 28px 20px;
             text-align: center;
         }
 
@@ -236,21 +240,21 @@
         .status-gagal { background: #fef2f2; border: 1px solid #fecaca; }
 
         .badge-icon {
-            width: 72px;
-            height: 72px;
+            width: 68px;
+            height: 68px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 32px;
-            margin: 0 auto 16px;
+            font-size: 30px;
+            margin: 0 auto 14px;
         }
 
-        .lulus-icon { background: var(--success); color: white; }
-        .gagal-icon { background: var(--danger); color: white; }
+        .lulus-icon { background: var(--success); color: white; box-shadow: 0 8px 16px rgba(16, 185, 129, 0.2); }
+        .gagal-icon { background: var(--danger); color: white; box-shadow: 0 8px 16px rgba(239, 68, 68, 0.2); }
 
         .status-text {
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 800;
             margin-bottom: 4px;
             letter-spacing: -0.5px;
@@ -258,66 +262,76 @@
 
         .status-sub {
             color: var(--text-muted);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
+            padding: 0 10px;
+            line-height: 1.4;
         }
 
         .student-info {
             text-align: left;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             background: white;
-            padding: 20px;
+            padding: 16px;
             border-radius: 14px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02);
+            border: 1px solid #f1f5f9;
         }
 
         .info-row {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             padding: 12px 0;
-            border-bottom: 1px dashed #f1f5f9;
+            border-bottom: 1px dashed #e2e8f0;
         }
 
         .info-row:last-child { border: none; }
-        .label { color: var(--text-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-        .value { font-weight: 700; color: var(--dark); font-size: 14px; }
+        .label { color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .value { font-weight: 700; color: var(--dark); font-size: 13px; text-align: right; margin-left: 10px; }
 
-        /* Gaya baru untuk tombol Twibbon Meriah */
         .btn-twibbon {
             background: linear-gradient(135deg, #8b5cf6, #ec4899);
             color: white;
             width: 100%;
-            padding: 14px;
-            border-radius: 12px;
+            padding: 15px;
+            border-radius: 14px;
             border: none;
             cursor: pointer;
             font-family: inherit;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 700;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 8px;
             text-decoration: none;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
         }
 
-        .btn-twibbon:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.5);
-            background: linear-gradient(135deg, #7c3aed, #db2777);
+        .btn-twibbon:active {
+            transform: scale(0.98);
         }
 
         .footer {
-            margin-top: 32px;
+            margin-top: 24px;
             text-align: center;
             color: #0f172a; 
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
-            line-height: 1.6;
+            line-height: 1.5;
             text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        /* RESPONSIVITAS KHUSUS PONSEL KECIL */
+        @media (max-width: 360px) {
+            body { padding: 10px; }
+            .header { padding: 24px 16px 16px 16px; }
+            .content { padding: 0 16px 24px 16px; }
+            .header h1 { font-size: 18px; }
+            .status-text { font-size: 22px; }
         }
 
         @media print {
@@ -325,7 +339,7 @@
             .app-card { box-shadow: none; max-width: 100%; border: none; background: white; }
             .header, .tab-container, .input-wrapper, .btn-check, .footer, .btn-twibbon { display: none !important; }
             .result-container { display: block !important; margin: 0; }
-            .status-card { border: 1px solid #000; background: white; padding: 30px; }
+            .status-card { border: 1px solid #000; background: white; padding: 20px; }
             .student-info { background: white; border: 1px solid #cbd5e1; box-shadow: none; }
         }
     </style>
@@ -344,16 +358,16 @@
             
             <div class="tab-container">
                 <button class="tab-btn active" onclick="switchTab('nisn')">
-                    <i class="fas fa-id-card"></i> Gunakan NISN
+                    <i class="fas fa-id-card"></i> NISN
                 </button>
                 <button class="tab-btn" onclick="switchTab('nama')">
-                    <i class="fas fa-user"></i> Gunakan Nama
+                    <i class="fas fa-user"></i> Nama Siswa
                 </button>
             </div>
             
             <div class="input-wrapper">
                 <div id="boxNisn" class="search-box active">
-                    <input type="text" id="nisnInput" placeholder="Masukkan 10 digit NISN..." maxlength="10">
+                    <input type="tel" id="nisnInput" placeholder="Masukkan 10 digit NISN..." maxlength="10" inputmode="numeric">
                     <i class="fas fa-id-card"></i>
                 </div>
                 
@@ -399,11 +413,10 @@
 
     <div class="footer">
         <strong>SD Negeri 05 Luhak Nan Duo</strong><br>
-        Pasaman Barat, Sumatera Barat &bull; &copy; 2026 @suciramadhona
+        Pasaman Barat, Sumatra Barat &bull; @suciramadhona
     </div>
 
     <script>
-        const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ4QSCqr1J94zJAEb8w5CRjPT4TT45LgW6cmoU22zdR0_AMp2SDVzAaUGIU5IgWGYNWUwWSW88XRKNW/pub?gid=229397914&single=true&output=csv";
         let currentMethod = 'nisn'; 
 
         function switchTab(method) {
@@ -426,7 +439,7 @@
             document.getElementById('resultContainer').style.display = "none";
         }
 
-        async function cekKelulusan() {
+        function cekKelulusan() {
             const inputNisn = document.getElementById('nisnInput').value.trim().toLowerCase();
             const inputNama = document.getElementById('namaInput').value.trim().toLowerCase();
             
@@ -442,32 +455,30 @@
                 if (inputNama.length < 3) { alert("Masukkan nama pencarian minimal 3 karakter."); return; }
             }
 
+            if (typeof dataSiswa === 'undefined') {
+                alert("Error: File database siswa (siswa.js) tidak ditemukan.");
+                return;
+            }
+
             btnText.innerText = "Memproses...";
             loader.style.display = "block";
             resultDiv.style.display = "none";
 
-            try {
-                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(URL_CSV)}`;
-                const response = await fetch(proxyUrl);
-                const dataText = await response.text();
-                
-                const rows = dataText.split(/\r?\n/).map(row => row.split(","));
+            setTimeout(() => {
                 let siswa = null;
-                
-                for(let i = 1; i < rows.length; i++) {
-                    if (rows[i] && rows[i].length >= 3) {
-                        const csvNisn = rows[i][0] ? rows[i][0].replace(/['"]+/g, '').trim().toLowerCase() : "";
-                        const csvNama = rows[i][1] ? rows[i][1].replace(/['"]+/g, '').trim().toLowerCase() : "";
 
-                        if (currentMethod === 'nisn' && csvNisn === inputNisn) {
-                            siswa = extractSiswaData(rows[i]);
-                            break;
-                        }
-                        
-                        if (currentMethod === 'nama' && (csvNama === inputNama || csvNama.includes(inputNama))) {
-                            siswa = extractSiswaData(rows[i]);
-                            break;
-                        }
+                for(let i = 0; i < dataSiswa.length; i++) {
+                    const localNisn = dataSiswa[i].nisn ? dataSiswa[i].nisn.toString().trim().toLowerCase() : "";
+                    const localNama = dataSiswa[i].nama ? dataSiswa[i].nama.toString().trim().toLowerCase() : "";
+
+                    if (currentMethod === 'nisn' && localNisn === inputNisn) {
+                        siswa = dataSiswa[i];
+                        break;
+                    }
+                    
+                    if (currentMethod === 'nama' && (localNama === inputNama || localNama.includes(inputNama))) {
+                        siswa = dataSiswa[i];
+                        break;
                     }
                 }
 
@@ -475,25 +486,13 @@
                     tampilkanHasil(siswa);
                 } else {
                     const infoGagal = currentMethod === 'nisn' ? "NISN '" + document.getElementById('nisnInput').value + "'" : "Nama '" + document.getElementById('namaInput').value + "'";
-                    alert("Data dengan " + infoGagal + " tidak ditemukan. Periksa kembali input Anda atau hubungi pihak sekolah.");
+                    alert("Data dengan " + infoGagal + " tidak ditemukan. Periksa kembali input Anda.");
                 }
 
-            } catch (error) {
-                console.error(error);
-                alert("Gagal mengambil data dari server. Pastikan koneksi internet stabil.");
-            } finally {
                 btnText.innerText = "Lihat Hasil";
                 loader.style.display = "none";
-            }
-        }
 
-        function extractSiswaData(row) {
-            return {
-                nisn: row[0] ? row[0].replace(/['"]+/g, '').trim() : "-",
-                nama: row[1] ? row[1].replace(/['"]+/g, '').trim() : "-",
-                status: row[2] ? row[2].replace(/['"]+/g, '').trim().toUpperCase() : "TERTUNDA",
-                nilai: row[3] ? row[3].replace(/['"]+/g, '').trim() : "0"
-            };
+            }, 400); 
         }
 
         function tampilkanHasil(data) {
@@ -503,20 +502,20 @@
             const statusTitle = document.getElementById('statusTitle');
             const statusSub = document.getElementById('statusSub');
             
-            document.getElementById('valNama').innerText = data.nama;
+            document.getElementById('valNama').innerText = data.nama.toUpperCase();
             document.getElementById('valNisn').innerText = data.nisn;
             document.getElementById('valNilai').innerText = data.nilai;
 
             resultDiv.style.display = "block";
 
-            if (data.status === "LULUS") {
+            if (data.status.toUpperCase() === "LULUS") {
                 statusCard.className = "status-card status-lulus";
                 statusIcon.className = "badge-icon lulus-icon";
                 statusIcon.innerHTML = '<i class="fas fa-award"></i>';
                 statusTitle.innerText = "LULUS";
                 statusTitle.style.color = "var(--success)";
                 statusSub.innerText = "Selamat! Tingkatkan terus prestasimu di jenjang berikutnya.";
-                document.querySelector('.btn-twibbon').style.display = "flex"; // Muncul jika Lulus
+                document.querySelector('.btn-twibbon').style.display = "flex";
             } else {
                 statusCard.className = "status-card status-gagal";
                 statusIcon.className = "badge-icon gagal-icon";
@@ -524,10 +523,13 @@
                 statusTitle.innerText = "TERTUNDA";
                 statusTitle.style.color = "var(--danger)";
                 statusSub.innerText = "Silakan datang langsung ke sekolah bersama orang tua untuk info lebih lanjut.";
-                document.querySelector('.btn-twibbon').style.display = "none"; // Sembunyikan jika Tertunda
+                document.querySelector('.btn-twibbon').style.display = "none";
             }
             
-            resultDiv.scrollIntoView({ behavior: 'smooth' });
+            // Otomatis gulir layar di ponsel ke arah kartu hasil agar langsung terlihat
+            setTimeout(() => {
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
         }
     </script>
 </body>
