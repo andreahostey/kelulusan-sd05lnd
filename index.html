@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelulusan - SDN 05 Luhak Nan Duo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2563eb; 
+            --primary-hover: #1d4ed8;
+            --success: #10b981; 
+            --danger: #ef4444;    
+            --dark: #0f172a;
+            --text-muted: #64748b;
+            --bg-input: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: url('background.png'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.96); 
+            width: 100%;
+            max-width: 480px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.3); 
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            padding: 40px 40px 20px 40px;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        .header i.school-icon {
+            font-size: 42px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .header .school-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .header .year-info {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--primary);
+            background: rgba(37, 99, 233, 0.1);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 100px;
+            margin-top: 6px;
+        }
+
+        .content {
+            padding: 0 40px 40px 40px;
+        }
+
+        .tab-container {
+            display: flex;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .search-box {
+            display: none;
+            position: relative;
+            animation: slideUp 0.3s ease forwards;
+        }
+
+        .search-box.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 16px 16px 48px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            border: 2px solid #e2e8f0; 
+            border-radius: 14px;
+            transition: all 0.2s ease;
+            outline: none;
+            color: var(--dark);
+            background: var(--bg-input);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 99, 233, 0.1);
+        }
+
+        .search-box input:focus + i {
+            color: var(--primary);
+        }
+
+        .btn-check {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .btn-check:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 233, 0.4);
+        }
+
+        .btn-check:active {
+            transform: scale(0.98);
+        }
+
+        .loader {
+            display: none;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .result-container {
+            display: none;
+            margin-top: 32px;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .status-card {
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .status-lulus { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .status-gagal { background: #fef2f2; border: 1px solid #fecaca; }
+
+        .badge-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            margin: 0 auto 16px;
+        }
+
+        .lulus-icon { background: var(--success); color: white; }
+        .gagal-icon { background: var(--danger); color: white; }
+
+        .status-text {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        .status-sub {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .student-info {
+            text-align: left;
+            margin-bottom: 24px;
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #f1f5f9;
+        }
+
+        .info-row:last-child { border: none; }
+        .label { color: var(--text-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .value { font-weight: 700; color: var(--dark); font-size: 14px; }
+
+        /* Gaya baru untuk tombol Twibbon Meriah */
+        .btn-twibbon {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        }
+
+        .btn-twibbon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.5);
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+        }
+
+        .footer {
+            margin-top: 32px;
+            text-align: center;
+            color: #0f172a; 
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.6;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .app-card { box-shadow: none; max-width: 100%; border: none; background: white; }
+            .header, .tab-container, .input-wrapper, .btn-check, .footer, .btn-twibbon { display: none !important; }
+            .result-container { display: block !important; margin: 0; }
+            .status-card { border: 1px solid #000; background: white; padding: 30px; }
+            .student-info { background: white; border: 1px solid #cbd5e1; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-card">
+        <div class="header">
+            <i class="fas fa-graduation-cap school-icon"></i>
+            <h1>Pengumuman Kelulusan</h1>
+            <div class="school-name">SD Negeri 05 Luhak Nan Duo</div>
+            <div class="year-info">Tahun Ajaran 2025/2026</div>
+        </div>
+
+        <div class="content">
+            
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="switchTab('nisn')">
+                    <i class="fas fa-id-card"></i> Gunakan NISN
+                </button>
+                <button class="tab-btn" onclick="switchTab('nama')">
+                    <i class="fas fa-user"></i> Gunakan Nama
+                </button>
+            </div>
+            
+            <div class="input-wrapper">
+                <div id="boxNisn" class="search-box active">
+                    <input type="text" id="nisnInput" placeholder="Masukkan 10 digit NISN..." maxlength="10">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                
+                <div id="boxNama" class="search-box">
+                    <input type="text" id="namaInput" placeholder="Masukkan nama lengkap siswa...">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+
+            <button class="btn-check" id="btnCheck" onclick="cekKelulusan()">
+                <span id="btnText">Lihat Hasil</span>
+                <div id="loader" class="loader"></div>
+            </button>
+
+            <div id="resultContainer" class="result-container">
+                <div id="statusCard" class="status-card">
+                    <div id="statusIcon" class="badge-icon"></div>
+                    <div id="statusTitle" class="status-text"></div>
+                    <p id="statusSub" class="status-sub"></p>
+
+                    <div class="student-info">
+                        <div class="info-row">
+                            <span class="label">Nama Lengkap</span>
+                            <span class="value" id="valNama">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">NISN</span>
+                            <span class="value" id="valNisn">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Nilai Rata-Rata</span>
+                            <span class="value" id="valNilai">-</span>
+                        </div>
+                    </div>
+
+                    <a href="https://www.twibbonize.com/kelulusansdn05lnd" target="_blank" class="btn-twibbon">
+                        <i class="fas fa-camera"></i> Rayakan dengan Twibbon
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <strong>SD Negeri 05 Luhak Nan Duo</strong><br>
+        Pasaman Barat, Sumatera Barat &bull; &copy; 2026 @suciramadhona
+    </div>
+
+    <script>
+        const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ4QSCqr1J94zJAEb8w5CRjPT4TT45LgW6cmoU22zdR0_AMp2SDVzAaUGIU5IgWGYNWUwWSW88XRKNW/pub?gid=229397914&single=true&output=csv";
+        let currentMethod = 'nisn'; 
+
+        function switchTab(method) {
+            currentMethod = method;
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            document.getElementById('boxNisn').classList.remove('active');
+            document.getElementById('boxNama').classList.remove('active');
+            
+            if(method === 'nisn') {
+                document.getElementById('boxNisn').classList.add('active');
+                document.getElementById('namaInput').value = ""; 
+            } else {
+                document.getElementById('boxNama').classList.add('active');
+                document.getElementById('nisnInput').value = ""; 
+            }
+            
+            document.getElementById('resultContainer').style.display = "none";
+        }
+
+        async function cekKelulusan() {
+            const inputNisn = document.getElementById('nisnInput').value.trim().toLowerCase();
+            const inputNama = document.getElementById('namaInput').value.trim().toLowerCase();
+            
+            const btnText = document.getElementById('btnText');
+            const loader = document.getElementById('loader');
+            const resultDiv = document.getElementById('resultContainer');
+            
+            if (currentMethod === 'nisn') {
+                if (!inputNisn) { alert("Mohon isi nomor NISN terlebih dahulu!"); return; }
+                if (inputNisn.length < 5) { alert("Nomor NISN terlalu pendek."); return; }
+            } else {
+                if (!inputNama) { alert("Mohon masukkan nama lengkap siswa terlebih dahulu!"); return; }
+                if (inputNama.length < 3) { alert("Masukkan nama pencarian minimal 3 karakter."); return; }
+            }
+
+            btnText.innerText = "Memproses...";
+            loader.style.display = "block";
+            resultDiv.style.display = "none";
+
+            try {
+                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(URL_CSV)}`;
+                const response = await fetch(proxyUrl);
+                const dataText = await response.text();
+                
+                const rows = dataText.split(/\r?\n/).map(row => row.split(","));
+                let siswa = null;
+                
+                for(let i = 1; i < rows.length; i++) {
+                    if (rows[i] && rows[i].length >= 3) {
+                        const csvNisn = rows[i][0] ? rows[i][0].replace(/['"]+/g, '').trim().toLowerCase() : "";
+                        const csvNama = rows[i][1] ? rows[i][1].replace(/['"]+/g, '').trim().toLowerCase() : "";
+
+                        if (currentMethod === 'nisn' && csvNisn === inputNisn) {
+                            siswa = extractSiswaData(rows[i]);
+                            break;
+                        }
+                        
+                        if (currentMethod === 'nama' && (csvNama === inputNama || csvNama.includes(inputNama))) {
+                            siswa = extractSiswaData(rows[i]);
+                            break;
+                        }
+                    }
+                }
+
+                if (siswa) {
+                    tampilkanHasil(siswa);
+                } else {
+                    const infoGagal = currentMethod === 'nisn' ? "NISN '" + document.getElementById('nisnInput').value + "'" : "Nama '" + document.getElementById('namaInput').value + "'";
+                    alert("Data dengan " + infoGagal + " tidak ditemukan. Periksa kembali input Anda atau hubungi pihak sekolah.");
+                }
+
+            } catch (error) {
+                console.error(error);
+                alert("Gagal mengambil data dari server. Pastikan koneksi internet stabil.");
+            } finally {
+                btnText.innerText = "Lihat Hasil";
+                loader.style.display = "none";
+            }
+        }
+
+        function extractSiswaData(row) {
+            return {
+                nisn: row[0] ? row[0].replace(/['"]+/g, '').trim() : "-",
+                nama: row[1] ? row[1].replace(/['"]+/g, '').trim() : "-",
+                status: row[2] ? row[2].replace(/['"]+/g, '').trim().toUpperCase() : "TERTUNDA",
+                nilai: row[3] ? row[3].replace(/['"]+/g, '').trim() : "0"
+            };
+        }
+
+        function tampilkanHasil(data) {
+            const resultDiv = document.getElementById('resultContainer');
+            const statusCard = document.getElementById('statusCard');
+            const statusIcon = document.getElementById('statusIcon');
+            const statusTitle = document.getElementById('statusTitle');
+            const statusSub = document.getElementById('statusSub');
+            
+            document.getElementById('valNama').innerText = data.nama;
+            document.getElementById('valNisn').innerText = data.nisn;
+            document.getElementById('valNilai').innerText = data.nilai;
+
+            resultDiv.style.display = "block";
+
+            if (data.status === "LULUS") {
+                statusCard.className = "status-card status-lulus";
+                statusIcon.className = "badge-icon lulus-icon";
+                statusIcon.innerHTML = '<i class="fas fa-award"></i>';
+                statusTitle.innerText = "LULUS";
+                statusTitle.style.color = "var(--success)";
+                statusSub.innerText = "Selamat! Tingkatkan terus prestasimu di jenjang berikutnya.";
+                document.querySelector('.btn-twibbon').style.display = "flex"; // Muncul jika Lulus
+            } else {
+                statusCard.className = "status-card status-gagal";
+                statusIcon.className = "badge-icon gagal-icon";
+                statusIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+                statusTitle.innerText = "TERTUNDA";
+                statusTitle.style.color = "var(--danger)";
+                statusSub.innerText = "Silakan datang langsung ke sekolah bersama orang tua untuk info lebih lanjut.";
+                document.querySelector('.btn-twibbon').style.display = "none"; // Sembunyikan jika Tertunda
+            }
+            
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
