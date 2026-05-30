@@ -9,7 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <script src="siswa.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     
     <style>
@@ -28,12 +27,12 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            /* Menghilangkan efek highlight biru saat elemen diklik di HP Android/iOS */
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9; 
             background-image: url('background.png'); 
             background-size: cover;
             background-position: center;
@@ -44,10 +43,9 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 12px; /* Diperkecil agar ramah layar HP */
+            padding: 12px; 
         }
 
-        /* CARD UTAMA: Lebar penuh di HP, maksimal 450px di PC */
         .app-card {
             background: rgba(255, 255, 255, 0.97); 
             width: 100%;
@@ -208,7 +206,6 @@
             box-shadow: 0 4px 12px rgba(37, 99, 233, 0.15);
         }
 
-        /* Responsif Jari Saat Menyentuh Tombol di HP */
         .btn-check:active {
             transform: scale(0.97);
             background: var(--primary-hover);
@@ -240,7 +237,6 @@
             overflow: hidden;
         }
 
-        /* --- TAMPILAN RESMI STATUS LULUS --- */
         .status-lulus { 
             background: linear-gradient(145deg, #f0fdf4 0%, #e8f5e9 100%); 
             border: 2px solid #a7f3d0; 
@@ -253,8 +249,17 @@
             border: 1px solid rgba(16, 185, 129, 0.15);
         }
 
-        .status-gagal { background: #fef2f2; border: 1px solid #fecaca; box-shadow: 0 15px 30px -10px rgba(239, 68, 68, 0.1); }
-        .gagal-icon { background: var(--danger); color: white; box-shadow: 0 6px 12px rgba(239, 68, 68, 0.15); }
+        .status-gagal { 
+            background: #fef2f2; 
+            border: 2px solid #fecaca; 
+            box-shadow: 0 15px 30px -10px rgba(239, 68, 68, 0.1); 
+        }
+        
+        .gagal-icon { 
+            background: var(--danger); 
+            color: white; 
+            box-shadow: 0 6px 12px rgba(239, 68, 68, 0.15); 
+        }
 
         .badge-icon {
             width: 70px;
@@ -267,10 +272,9 @@
             margin: 0 auto 12px;
         }
 
-        /* --- STEMPEL KELAP-KELIP KHUSUS TELEPON --- */
         .stamp-container {
             position: relative;
-            width: 135px; /* Sedikit dikecilkan agar pas di layar HP */
+            width: 135px; 
             height: 135px;
             margin: 0 auto 16px;
             display: none; 
@@ -279,7 +283,6 @@
             animation: stampIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
-        /* Efek Kelap-Kelip (Glow & Shimmering) */
         @keyframes stampGlow {
             0% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.5)); opacity: 0.95; }
             50% { transform: scale(1.04); filter: drop-shadow(0 0 18px rgba(5, 150, 105, 0.85)) brightness(1.15); opacity: 1; }
@@ -312,7 +315,7 @@
             position: absolute;
             width: 100%;
             height: 100%;
-            animation: spinText 24s linear infinite; /* Putaran teks diperlembut */
+            animation: spinText 24s linear infinite; 
         }
 
         .lulus-stamp svg text {
@@ -357,7 +360,6 @@
             padding-top: 1px;
             font-weight: 700;
         }
-        /* --------------------------------------------------------- */
 
         .status-text {
             font-size: 21px;
@@ -437,7 +439,6 @@
             text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
         }
 
-        /* OPTIMALISASI KHUSUS HP LAYAR KECIL (Contoh: iPhone SE / HP jadul) */
         @media (max-width: 360px) {
             body { padding: 8px; }
             .header { padding: 20px 12px 12px 12px; }
@@ -449,14 +450,15 @@
             .stamp-main-text { font-size: 20px; }
         }
 
-        /* CSS Print Setup */
         @media print {
             body { background: white; padding: 0; }
-            .app-card { box-shadow: none; max-width: 100%; border: none; background: white; }
-            .header, .tab-container, .input-wrapper, .btn-check, .footer, .btn-twibbon { display: none !important; }
+            .app-card { box-shadow: none; max-width: 100%; border: none; background: white; backdrop-filter: none; }
+            .header, .tab-container, .input-wrapper, #btnCheck, .footer, .btn-twibbon { display: none !important; }
+            .content { padding: 0; }
             .result-container { display: block !important; margin: 0; }
-            .status-card { border: 1px solid #000; background: white; padding: 20px; }
+            .status-card { border: 1px solid #cbd5e1; background: white; padding: 20px; border-radius: 12px; }
             .student-info { background: white; border: 1px solid #cbd5e1; box-shadow: none; }
+            .lulus-stamp { background: white !important; }
         }
     </style>
 </head>
@@ -473,10 +475,10 @@
         <div class="content">
             
             <div class="tab-container">
-                <button class="tab-btn active" onclick="switchTab('nisn')">
+                <button class="tab-btn active" onclick="switchTab('nisn', this)">
                     <i class="fas fa-id-card"></i> NISN
                 </button>
-                <button class="tab-btn" onclick="switchTab('nama')">
+                <button class="tab-btn" onclick="switchTab('nama', this)">
                     <i class="fas fa-user"></i> Nama Siswa
                 </button>
             </div>
@@ -547,14 +549,16 @@
         Pasaman Barat, Sumatra Barat &bull; @suciramadhona
     </div>
 
+    <script src="siswa.js"></script>
+
     <script>
         let currentMethod = 'nisn'; 
 
-        function switchTab(method) {
+        function switchTab(method, element) {
             currentMethod = method;
             
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            if(window.event) window.event.currentTarget.classList.add('active');
+            if(element) element.classList.add('active');
             
             document.getElementById('boxNisn').classList.remove('active');
             document.getElementById('boxNama').classList.remove('active');
@@ -586,8 +590,9 @@
                 if (inputNama.length < 3) { alert("Masukkan nama pencarian minimal 3 karakter."); return; }
             }
 
+            // Validasi jika file siswa.js gagal dimuat atau hilang
             if (typeof dataSiswa === 'undefined') {
-                alert("Error: File database siswa (siswa.js) tidak ditemukan.");
+                alert("Error: File 'siswa.js' tidak ditemukan atau gagal dimuat.");
                 return;
             }
 
@@ -596,25 +601,26 @@
             resultDiv.style.display = "none";
 
             setTimeout(() => {
-                let siswa = null;
+                let siswaCocok = [];
 
                 for(let i = 0; i < dataSiswa.length; i++) {
                     const localNisn = dataSiswa[i].nisn ? dataSiswa[i].nisn.toString().trim().toLowerCase() : "";
                     const localNama = dataSiswa[i].nama ? dataSiswa[i].nama.toString().trim().toLowerCase() : "";
 
                     if (currentMethod === 'nisn' && localNisn === inputNisn) {
-                        siswa = dataSiswa[i];
-                        break;
+                        siswaCocok.push(dataSiswa[i]);
+                        break; 
                     }
                     
                     if (currentMethod === 'nama' && (localNama === inputNama || localNama.includes(inputNama))) {
-                        siswa = dataSiswa[i];
-                        break;
+                        siswaCocok.push(dataSiswa[i]);
                     }
                 }
 
-                if (siswa) {
-                    tampilkanHasil(siswa);
+                if (siswaCocok.length === 1) {
+                    tampilkanHasil(siswaCocok[0]);
+                } else if (siswaCocok.length > 1) {
+                    alert("Ditemukan " + siswaCocok.length + " nama yang mirip. Mohon gunakan pencarian nomor NISN agar lebih spesifik.");
                 } else {
                     const infoGagal = currentMethod === 'nisn' ? "NISN '" + document.getElementById('nisnInput').value + "'" : "Nama '" + document.getElementById('namaInput').value + "'";
                     alert("Data dengan " + infoGagal + " tidak ditemukan. Periksa kembali input Anda.");
@@ -696,14 +702,13 @@
 
                 statusIcon.className = "badge-icon gagal-icon";
                 statusIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
-                statusTitle.innerText = "TERTUNDA";
+                statusTitle.innerText = "TIDAK LULUS";
                 statusTitle.style.color = "var(--danger)";
                 statusSub.innerText = "Silakan datang langsung ke sekolah bersama orang tua untuk informasi kelulusan lebih lanjut.";
                 valNilai.className = "value"; 
                 document.querySelector('.btn-twibbon').style.display = "none";
             }
             
-            /* Auto-scroll halus saat hasil keluar di HP */
             setTimeout(() => {
                 resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }, 100);
