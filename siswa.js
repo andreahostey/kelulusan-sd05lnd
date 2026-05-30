@@ -46,7 +46,7 @@ const dataSiswa = [
     { "nisn": "3125218187", "nama": "THASYA SHAFUTRI", "status": "LULUS", "nilai": "80.94" },
     { "nisn": "3140592935", "nama": "VALENSIA FEBYARNIS", "status": "LULUS", "nilai": "89.28" },
     { "nisn": "3146317277", "nama": "ZAHDAN NUR HABIBILLAH", "status": "LULUS", "nilai": "91.96" },
-    { "nisn": "0135752165", "nama": "ZAHRA DINDA HUMAIRA", "status": "LULUS", "nilai": "94.94" }
+    { "nisn": "0123456789", "nama": "SUCI RAMADHONA", "status": "LULUS", "nilai": "94.94" }
 ];
 
 // --- LOGIKA SISTEM MULTI-PRANK (3X KLIK) ---
